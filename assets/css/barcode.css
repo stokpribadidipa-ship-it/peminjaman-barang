@@ -1,0 +1,132 @@
+.preview-stage {
+    min-height: 260px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f1f3f6;
+}
+
+.barcode-label {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 2mm;
+    border: 1px dashed #adb5bd;
+    background: #fff;
+    text-align: center;
+}
+
+.barcode-label.label-large {
+    width: 50mm;
+    height: 20mm;
+    padding: 1mm;
+}
+
+.barcode-label.label-small {
+    width: 30mm;
+    height: 10mm;
+    padding: 0.5mm;
+}
+
+.barcode-name {
+    width: 100%;
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.label-large .barcode-name {
+    font-size: 10pt;
+    line-height: 4mm;
+}
+
+.label-small .barcode-name {
+    font-size: 5pt;
+    line-height: 2mm;
+}
+
+.barcode-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.label-large .barcode-canvas {
+    max-height: 10mm;
+}
+
+.label-small .barcode-canvas {
+    max-height: 5mm;
+}
+
+.barcode-code {
+    font-family: monospace;
+    font-weight: 700;
+}
+
+.label-large .barcode-code {
+    font-size: 8pt;
+    line-height: 3mm;
+}
+
+.label-small .barcode-code {
+    font-size: 4pt;
+    line-height: 1.5mm;
+}
+
+.print-toolbar,
+.print-controls {
+    padding: 10px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.print-sheet {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+.scanner-camera {
+    max-width: 520px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    background: #111;
+}
+
+.scanner-camera video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media print {
+    @page {
+        size: auto;
+        margin: 0;
+    }
+
+    .print-toolbar,
+    .print-controls {
+        display: none;
+    }
+
+    .print-sheet {
+        width: 100%;
+        margin: 0;
+    }
+
+    .barcode-label {
+        margin: 1mm;
+        break-inside: avoid;
+    }
+}
