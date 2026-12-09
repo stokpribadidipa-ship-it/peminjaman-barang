@@ -1,0 +1,152 @@
+.backup-restore-page .page-heading {
+  align-items: flex-start;
+}
+
+.database-status {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #abefc6;
+  border-radius: 999px;
+  color: #067647;
+  background: #ecfdf3;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #12b76a;
+  box-shadow: 0 0 0 3px rgba(18, 183, 106, .12);
+}
+
+.backup-stat-card {
+  min-height: 137px;
+}
+
+.backup-stat-card .backup-stat-text {
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  letter-spacing: -.3px;
+}
+
+.backup-action-card,
+.restore-action-card {
+  min-height: 255px;
+}
+
+.backup-action-card .section-icon,
+.restore-action-card .section-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  border: 1px solid #e5e7ff;
+  border-radius: 12px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  font-size: 20px;
+}
+
+.restore-action-card .section-icon {
+  border-color: #fedf89;
+  color: #b54708;
+  background: #fffaeb;
+}
+
+.backup-action-card p,
+.restore-action-card p {
+  max-width: 560px;
+  min-height: 40px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.selected-file {
+  margin-top: 9px;
+  padding: 9px 11px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: #475467;
+  background: #f9fafb;
+  font-size: 12px;
+}
+
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 21px;
+}
+
+.history-heading h5 {
+  color: #101828;
+  font-size: 15px;
+  font-weight: 720;
+}
+
+.history-count {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 99px;
+  color: #475467;
+  background: #f2f4f7;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.activity-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.activity-backup { color: #3538cd; }
+.activity-restore { color: #b54708; }
+
+.file-cell {
+  max-width: 250px;
+}
+
+.file-cell span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .backup-restore-page .page-heading {
+    flex-direction: column;
+  }
+
+  .database-status {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .backup-stat-card .backup-stat-text {
+    font-size: 15px;
+  }
+
+  .history-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .activity-label {
+    white-space: normal;
+  }
+}
