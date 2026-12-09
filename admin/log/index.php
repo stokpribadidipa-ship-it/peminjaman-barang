@@ -1,8 +1,0 @@
-<?php
-declare(strict_types=1);require_once __DIR__.'/../../includes/auth.php';require_once __DIR__.'/../../config/database.php';
-$pageTitle='Log Aktivitas';$activePage='log';$search=trim((string)($_GET['q']??''));$where=['1=1'];$params=[];if($search!==''){$where[]='(l.aktivitas LIKE ? OR l.keterangan LIKE ? OR u.nama_lengkap LIKE ?)';$params[]="%$search%";$params[]="%$search%";$params[]="%$search%";}
-$sql='SELECT l.*,u.nama_lengkap FROM log_aktivitas l LEFT JOIN users u ON u.id_user=l.id_user WHERE '.implode(' AND ',$where).' ORDER BY l.waktu DESC LIMIT 300';$stmt=$pdo->prepare($sql);$stmt->execute($params);$items=$stmt->fetchAll();
-require_once __DIR__.'/../../includes/header.php';require_once __DIR__.'/../../includes/sidebar.php';require_once __DIR__.'/../../includes/navbar.php';
-?>
-<main class="main-content"><div class="page-heading"><div><h1>Log Aktivitas</h1><nav class="breadcrumb">Riwayat aktivitas sistem</nav></div></div><form class="filter-bar row g-2"><div class="col-md-9"><input class="form-control" name="q" value="<?=e($search)?>" placeholder="Cari aktivitas atau keterangan"></div><div class="col-md-3 d-grid"><button class="btn btn-outline-primary">Cari</button></div></form><div class="table-modern table-responsive"><table class="table align-middle"><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th><th>Keterangan</th></tr></thead><tbody><?php foreach($items as$l):?><tr><td><?=e(date('d/m/Y H:i:s',strtotime($l['waktu'])))?></td><td><?=e($l['nama_lengkap']??'Sistem')?></td><td><strong><?=e($l['aktivitas']??'-')?></strong></td><td><?=e($l['keterangan'])?></td></tr><?php endforeach;?></tbody></table></div></main>
-<?php require_once __DIR__.'/../../includes/footer.php'; ?>
